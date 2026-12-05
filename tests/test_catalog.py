@@ -52,16 +52,16 @@ class CatalogTests(unittest.TestCase):
 
     def test_categories_show_only_the_selected_products(self):
         expect(self.page.locator('#catalogSearch')).to_have_count(1, timeout=1500)
-        expect(self.visible_cards()).to_have_count(14)
+        expect(self.visible_cards()).to_have_count(15)
         self.page.get_by_role('button', name='Шкафы', exact=True).click()
         expect(self.visible_cards()).to_have_count(1)
         expect(self.visible_cards().first).to_contain_text('Светлый распашной шкаф')
         self.page.get_by_role('button', name='Кухни на заказ', exact=True).click()
         expect(self.visible_cards()).to_have_count(4)
         self.page.get_by_role('button', name='Модульные кухни', exact=True).click()
-        expect(self.visible_cards()).to_have_count(9)
+        expect(self.visible_cards()).to_have_count(10)
         self.page.get_by_role('button', name='Все проекты', exact=True).click()
-        expect(self.visible_cards()).to_have_count(14)
+        expect(self.visible_cards()).to_have_count(15)
 
     def test_search_empty_state_and_reset(self):
         expect(self.page.locator('#catalogSearch')).to_have_count(1, timeout=1500)
@@ -71,7 +71,7 @@ class CatalogTests(unittest.TestCase):
         expect(self.visible_cards()).to_have_count(0)
         expect(self.page.locator('#catalogEmpty')).to_be_visible()
         self.page.locator('#catalogEmpty').get_by_role('button', name='Сбросить фильтры').click()
-        expect(self.visible_cards()).to_have_count(14)
+        expect(self.visible_cards()).to_have_count(15)
         expect(self.page.locator('#catalogEmpty')).not_to_be_visible()
 
     def test_filters_combine_and_sort(self):
@@ -118,7 +118,7 @@ class CatalogTests(unittest.TestCase):
         self.page.get_by_role('button', name='Фильтры', exact=True).click()
         expect(self.page.locator('#catalogFilters')).to_be_visible()
         self.page.get_by_label('Цветовое решение').select_option('beige')
-        expect(self.visible_cards()).to_have_count(5)
+        expect(self.visible_cards()).to_have_count(6)
         for width in [320,375,390,430,620,768,1024,1280]:
             self.page.set_viewport_size({'width':width,'height':844})
             dimensions = self.page.evaluate('({width:innerWidth,scrollWidth:document.documentElement.scrollWidth})')
@@ -130,7 +130,7 @@ class CatalogTests(unittest.TestCase):
             'cappuccino': ('2140×2200×600', '85 000'), 'graphite': ('2140×1600×600', '65 500'),
             'classic-white': ('2140×2600×600', '53 500'), 'latte': ('2140×2200×600', '60 000'),
             'loft-grey': ('2140×2200×600', '68 500'), 'white-shaker': ('2140×1800×600', '43 500'),
-            'greige': ('1782×2300×600', '58 500'),
+            'greige': ('1782×2300×600', '58 500'), 'barcelona': ('2140×1900×600', '75 500'),
         }
         for slug, (size, price) in expected.items():
             card = self.page.locator(f'[data-project="{slug}"]')
@@ -141,7 +141,7 @@ class CatalogTests(unittest.TestCase):
         first = self.visible_cards().first
         expect(first).to_have_attribute('data-project', 'kashmir-mini')
         self.assertEqual(self.visible_cards().nth(1).get_attribute('data-project'), 'white-shaker')
-        self.assertIsNone(self.visible_cards().nth(9).get_attribute('data-price'))
+        self.assertIsNone(self.visible_cards().nth(10).get_attribute('data-price'))
         self.page.get_by_label('Сортировка проектов').select_option('price-desc')
         expect(self.visible_cards().first).to_have_attribute('data-project', 'scandi-grey')
 
@@ -199,7 +199,7 @@ class CatalogTests(unittest.TestCase):
         context.route('https://yandex.ru/**', lambda route: route.abort())
         page = context.new_page()
         page.goto(self.url, wait_until='domcontentloaded')
-        expect(page.locator('#cards .catalog-card:visible')).to_have_count(14, timeout=1500)
+        expect(page.locator('#cards .catalog-card:visible')).to_have_count(15, timeout=1500)
         expect(page.locator('[data-project="kashmir-mini"]')).to_contain_text('от 25 500 ₽')
         expect(page.locator('#projects h2')).to_be_visible()
         expect(page.locator('#catalogSearch')).not_to_be_visible()
