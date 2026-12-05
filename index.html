@@ -1588,6 +1588,11 @@ contactModal?.addEventListener('click', e => {
   if (e.target === contactModal) closeModal();
 });
 
+const modalPhone = v => {
+  const d = v.replace(/\D/g, '');
+  return d.length === 11 && /^[78]/.test(d) ? '+7 ' + d.slice(1) : '+7 ' + v.trim();
+};
+
 /* opened from a modular project: the project goes into the e-mail */
 window.openRequestModal = (project, comment) => {
   const f = document.getElementById('contactModalForm');
@@ -1611,7 +1616,7 @@ document.getElementById('contactModalForm')?.addEventListener('submit', async e 
   const sent = await submitLead(f, document.getElementById('modalOk'), document.getElementById('modalErr'),
     project ? 'Заявка на модульную кухню: ' + project : 'Заявка с сайта LeMARI', {
       'Имя': f.name.value.trim(),
-      'Телефон': '+7 ' + f.phone.value.trim(),
+      'Телефон': modalPhone(f.phone.value),
       'Telegram': f.telegram.value.trim(),
       'Проект': project,
       'Комментарий': f.comment.value.trim()
