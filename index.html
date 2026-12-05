@@ -241,6 +241,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .form-note{font-size:12.5px;color:var(--muted);margin-top:14px}
 .ok{display:none;border:1px solid rgba(224,139,69,.4);background:var(--accent-soft);border-radius:var(--r);padding:18px 20px;margin-top:18px;font-size:15px}
 .ok.show{display:block;animation:pop .45s cubic-bezier(.2,.7,.2,1)}
+.err{display:none;border:1px solid rgba(233,115,102,.45);background:rgba(233,115,102,.1);border-radius:var(--r);padding:14px 18px;margin-top:14px;font-size:14px;line-height:1.55}
+.err.show{display:block}
+.err a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+button[type="submit"][disabled]{opacity:.65;cursor:progress}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* contacts & map */
@@ -457,7 +462,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
   html{scroll-behavior:auto}
 }
 </style>
-<link rel="stylesheet" href="assets/catalog.css?v=20261016" />
+<link rel="stylesheet" href="assets/catalog.css?v=20261205" />
 </head>
 <body>
 
@@ -621,7 +626,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
           <div class="flabel" style="margin-bottom:4px">Предварительная стоимость</div>
           <div class="total"><span class="num" id="sum">0 ₽</span><span class="was" id="was">0 ₽</span></div>
           <p class="note">Цена указана с учётом акции −20% на заказ. Точная смета — после замера и утверждения чертежа.</p>
-          <a class="btn" href="#request" style="width:100%">Зафиксировать расчёт и вызвать замерщика</a>
+          <a class="btn" href="#request" id="fixCalc" style="width:100%">Зафиксировать расчёт и вызвать замерщика</a>
         </div>
       </div>
     </div>
@@ -632,12 +637,13 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
 <section class="pad catalog" id="projects" aria-labelledby="catalogTitle" style="background:var(--surface);border-block:1px solid var(--line-soft)">
   <div class="wrap">
     <div class="catalog-heading">
-      <div><p class="eyebrow">Каталог LeMARI</p><h2 id="catalogTitle">Модульные проекты</h2><p class="lead">Выберите планировку и цветовое решение. Подберём модули, фасады и наполнение под ваше помещение.</p></div>
-      <span class="catalog-label">Фотографии наших работ</span>
+      <div><p class="eyebrow">Каталог LeMARI</p><h2 id="catalogTitle">Модульные проекты</h2><p class="lead">Готовые модульные кухни с размерами и ценой «от», а также наши кухни и шкафы на заказ. Точную стоимость назовёт менеджер — оставьте онлайн-заявку.</p></div>
+      <span class="catalog-label">Модульные кухни и наши работы</span>
     </div>
     <div class="catalog-tabs" role="group" aria-label="Категории проектов" hidden>
-      <button class="catalog-tab" type="button" data-category="all" aria-pressed="true">Все проекты <span aria-hidden="true">5</span></button>
-      <button class="catalog-tab" type="button" data-category="kitchen" aria-pressed="false">Кухни <span aria-hidden="true">4</span></button>
+      <button class="catalog-tab" type="button" data-category="all" aria-pressed="true">Все проекты <span aria-hidden="true">14</span></button>
+      <button class="catalog-tab" type="button" data-category="modular" aria-pressed="false">Модульные кухни <span aria-hidden="true">9</span></button>
+      <button class="catalog-tab" type="button" data-category="kitchen" aria-pressed="false">Кухни на заказ <span aria-hidden="true">4</span></button>
       <button class="catalog-tab" type="button" data-category="storage" aria-pressed="false">Шкафы <span aria-hidden="true">1</span></button>
     </div>
     <div class="catalog-controls" hidden>
@@ -646,21 +652,174 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
         <input id="catalogSearch" type="search" placeholder="Название или цвет проекта" autocomplete="off" />
       </div>
-      <div class="catalog-sort"><label for="catalogSort">Сортировка проектов</label><select id="catalogSort" aria-label="Сортировка проектов"><option value="featured">По умолчанию</option><option value="name-asc">По названию: А–Я</option><option value="name-desc">По названию: Я–А</option></select></div>
+      <div class="catalog-sort"><label for="catalogSort">Сортировка проектов</label><select id="catalogSort" aria-label="Сортировка проектов"><option value="featured">По умолчанию</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="name-asc">По названию: А–Я</option><option value="name-desc">По названию: Я–А</option></select></div>
       <button class="catalog-filter-toggle" id="catalogFilterToggle" type="button" aria-controls="catalogFilters" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="var(--raised)"/><circle cx="16" cy="12" r="2" fill="var(--raised)"/><circle cx="10" cy="18" r="2" fill="var(--raised)"/></svg>Фильтры</button>
     </div>
     <div class="catalog-shell">
       <aside class="catalog-filter-panel" id="catalogFilters" aria-label="Фильтры проектов" hidden>
         <h3>Подбор проекта</h3>
         <div class="catalog-filter-field"><label for="catalogLayout">Планировка проекта</label><select id="catalogLayout"><option value="all">Любая планировка</option><option value="line">Прямая</option><option value="corner">Угловая</option></select></div>
-        <div class="catalog-filter-field"><label for="catalogColor">Цветовое решение</label><select id="catalogColor"><option value="all">Все цвета</option><option value="light">Светлые оттенки</option><option value="beige">Бежевые оттенки</option><option value="wood">Древесный декор</option></select></div>
+        <div class="catalog-filter-field"><label for="catalogColor">Цветовое решение</label><select id="catalogColor"><option value="all">Все цвета</option><option value="light">Светлые оттенки</option><option value="beige">Бежевые оттенки</option><option value="wood">Древесный декор</option><option value="dark">Тёмные оттенки</option></select></div>
         <button class="catalog-reset" type="button" data-catalog-reset>Сбросить фильтры</button>
         <p class="catalog-filter-note">Понравилась идея? Адаптируем размеры, цвет фасадов и наполнение под ваше помещение.</p>
       </aside>
       <div class="catalog-results">
-        <div class="catalog-results-head"><p id="catalogCount" role="status" aria-live="polite">5 проектов</p><span class="catalog-view">Решения LeMARI</span><button class="catalog-reset" id="catalogResetTop" type="button" data-catalog-reset hidden>Сбросить фильтры</button></div>
+        <div class="catalog-results-head"><p id="catalogCount" role="status" aria-live="polite">14 проектов</p><span class="catalog-view">Решения LeMARI</span><button class="catalog-reset" id="catalogResetTop" type="button" data-catalog-reset hidden>Сбросить фильтры</button></div>
         <div class="catalog-grid" id="cards">
-        <article class="card catalog-card" data-project="vitrine" data-kind="kitchen" data-layout="line" data-layout-name="Прямая" data-colors="light" data-order="0" data-search="светлая белая прямая витрины подсветка">
+        <article class="card catalog-card" data-project="kashmir-mini" data-kind="modular" data-layout="line" data-layout-name="Прямая" data-colors="light beige" data-order="0" data-price="25500" data-size="2140×800×600" data-search="модульная готовая прямая кашемир компактная маленькая светлая бежевая студия">
+          <div class="ph">
+            <button class="catalog-photo" type="button" data-project-image-open="kashmir-mini" aria-label="Посмотреть фото: Кухня «Кашемир Мини»" hidden><img src="assets/modular-01.jpeg?v=20261205" width="1280" height="960" loading="lazy" decoding="async" alt="Модульная кухня «Кашемир Мини» — визуализация" /></button>
+            <noscript><img src="assets/modular-01.jpeg?v=20261205" width="1280" height="960" loading="lazy" alt="Модульная кухня «Кашемир Мини» — визуализация" /></noscript>
+            <span class="tag">Модульная</span>
+          </div>
+          <div class="body">
+            <div class="catalog-swatches" aria-label="Фасады кашемир"><i style="--swatch:#e6dccd" title="Фасады кашемир" aria-hidden="true"></i><span>Цветовое решение</span></div>
+            <h3>Кухня «Кашемир Мини»</h3>
+            <p class="catalog-description">Компактный комплект в оттенке кашемир: верхние и нижние модули под мойку и хранение. Подходит для студии, дачи или небольшой кухни.</p>
+            <div class="catalog-card-meta"><span>Размер (В×Ш×Г): 2140×800×600 мм</span><span>Корпус ЛДСП</span></div>
+            <div class="catalog-card-cost catalog-card-price"><b>от 25 500 ₽</b><span>Точную цену уточняйте у&nbsp;менеджера</span></div>
+            <button class="catalog-open" type="button" data-project-open="kashmir-mini" aria-label="Подробнее о проекте: Кухня «Кашемир Мини»" hidden><span>Смотреть проект</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+            <button class="btn catalog-request" type="button" data-project-request="kashmir-mini" hidden>Узнать точную цену</button>
+            <a class="catalog-fallback" href="#request">Узнать точную цену</a>
+          </div>
+        </article>
+        <article class="card catalog-card" data-project="scandi-grey" data-kind="modular" data-layout="line" data-layout-name="Прямая" data-colors="light wood" data-order="1" data-price="95000" data-size="2140×2200×600" data-search="модульная готовая прямая серая светлая шейкер витрины стекло дерево подсветка">
+          <div class="ph">
+            <button class="catalog-photo" type="button" data-project-image-open="scandi-grey" aria-label="Посмотреть фото: Кухня «Сканди Грей»" hidden><img src="assets/modular-02.jpeg?v=20261205" width="1280" height="960" loading="lazy" decoding="async" alt="Модульная кухня «Сканди Грей» — визуализация" /></button>
+            <noscript><img src="assets/modular-02.jpeg?v=20261205" width="1280" height="960" loading="lazy" alt="Модульная кухня «Сканди Грей» — визуализация" /></noscript>
+            <span class="tag">Модульная</span>
+          </div>
+          <div class="body">
+            <div class="catalog-swatches" aria-label="Светло-серые фасады / Столешница под дерево"><i style="--swatch:#d8d6d1" title="Светло-серые фасады" aria-hidden="true"></i><i style="--swatch:#c59a68" title="Столешница под дерево" aria-hidden="true"></i><span>Цветовое решение</span></div>
+            <h3>Кухня «Сканди Грей»</h3>
+            <p class="catalog-description">Фасады в стиле шейкер, витрины с рифлёным стеклом, подсветка и тёплая столешница под дерево.</p>
+            <div class="catalog-card-meta"><span>Размер (В×Ш×Г): 2140×2200×600 мм</span><span>Корпус ЛДСП</span></div>
+            <div class="catalog-card-cost catalog-card-price"><b>от 95 000 ₽</b><span>Точную цену уточняйте у&nbsp;менеджера</span></div>
+            <button class="catalog-open" type="button" data-project-open="scandi-grey" aria-label="Подробнее о проекте: Кухня «Сканди Грей»" hidden><span>Смотреть проект</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+            <button class="btn catalog-request" type="button" data-project-request="scandi-grey" hidden>Узнать точную цену</button>
+            <a class="catalog-fallback" href="#request">Узнать точную цену</a>
+          </div>
+        </article>
+        <article class="card catalog-card" data-project="cappuccino" data-kind="modular" data-layout="line" data-layout-name="Прямая" data-colors="beige" data-order="2" data-price="85000" data-size="2140×2200×600" data-search="модульная готовая прямая капучино бежевая шейкер витрины мрамор классика">
+          <div class="ph">
+            <button class="catalog-photo" type="button" data-project-image-open="cappuccino" aria-label="Посмотреть фото: Кухня «Капучино»" hidden><img src="assets/modular-03.jpeg?v=20261205" width="1280" height="960" loading="lazy" decoding="async" alt="Модульная кухня «Капучино» — визуализация" /></button>
+            <noscript><img src="assets/modular-03.jpeg?v=20261205" width="1280" height="960" loading="lazy" alt="Модульная кухня «Капучино» — визуализация" /></noscript>
+            <span class="tag">Модульная</span>
+          </div>
+          <div class="body">
+            <div class="catalog-swatches" aria-label="Фасады капучино / Фартук под мрамор"><i style="--swatch:#d6c7b1" title="Фасады капучино" aria-hidden="true"></i><i style="--swatch:#ece8e2" title="Фартук под мрамор" aria-hidden="true"></i><span>Цветовое решение</span></div>
+            <h3>Кухня «Капучино»</h3>
+            <p class="catalog-description">Бежевые фасады шейкер, витрины с рифлёным стеклом и фартук под мрамор. Мягкая классика для уютной кухни.</p>
+            <div class="catalog-card-meta"><span>Размер (В×Ш×Г): 2140×2200×600 мм</span><span>Корпус ЛДСП</span></div>
+            <div class="catalog-card-cost catalog-card-price"><b>от 85 000 ₽</b><span>Точную цену уточняйте у&nbsp;менеджера</span></div>
+            <button class="catalog-open" type="button" data-project-open="cappuccino" aria-label="Подробнее о проекте: Кухня «Капучино»" hidden><span>Смотреть проект</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+            <button class="btn catalog-request" type="button" data-project-request="cappuccino" hidden>Узнать точную цену</button>
+            <a class="catalog-fallback" href="#request">Узнать точную цену</a>
+          </div>
+        </article>
+        <article class="card catalog-card" data-project="graphite" data-kind="modular" data-layout="line" data-layout-name="Прямая" data-colors="dark" data-order="3" data-price="65500" data-size="2140×1600×600" data-search="модульная готовая прямая графит тёмная серая антрацит рельеф современная">
+          <div class="ph">
+            <button class="catalog-photo" type="button" data-project-image-open="graphite" aria-label="Посмотреть фото: Кухня «Графит Лайн»" hidden><img src="assets/modular-04.jpeg?v=20261205" width="1280" height="960" loading="lazy" decoding="async" alt="Модульная кухня «Графит Лайн» — визуализация" /></button>
+            <noscript><img src="assets/modular-04.jpeg?v=20261205" width="1280" height="960" loading="lazy" alt="Модульная кухня «Графит Лайн» — визуализация" /></noscript>
+            <span class="tag">Модульная</span>
+          </div>
+          <div class="body">
+            <div class="catalog-swatches" aria-label="Фасады графит / Столешница светлая"><i style="--swatch:#4a4b4e" title="Фасады графит" aria-hidden="true"></i><i style="--swatch:#d9d6d0" title="Столешница светлая" aria-hidden="true"></i><span>Цветовое решение</span></div>
+            <h3>Кухня «Графит Лайн»</h3>
+            <p class="catalog-description">Графитовые фасады с рельефной фрезеровкой и подсветкой рабочей зоны. Выразительный современный комплект.</p>
+            <div class="catalog-card-meta"><span>Размер (В×Ш×Г): 2140×1600×600 мм</span><span>Корпус ЛДСП</span></div>
+            <div class="catalog-card-cost catalog-card-price"><b>от 65 500 ₽</b><span>Точную цену уточняйте у&nbsp;менеджера</span></div>
+            <button class="catalog-open" type="button" data-project-open="graphite" aria-label="Подробнее о проекте: Кухня «Графит Лайн»" hidden><span>Смотреть проект</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+            <button class="btn catalog-request" type="button" data-project-request="graphite" hidden>Узнать точную цену</button>
+            <a class="catalog-fallback" href="#request">Узнать точную цену</a>
+          </div>
+        </article>
+        <article class="card catalog-card" data-project="classic-white" data-kind="modular" data-layout="line" data-layout-name="Прямая" data-colors="light" data-order="4" data-price="53500" data-size="2140×2600×600" data-search="модульная готовая прямая белая классика классическая витрины филёнка">
+          <div class="ph">
+            <button class="catalog-photo" type="button" data-project-image-open="classic-white" aria-label="Посмотреть фото: Кухня «Классика Белая»" hidden><img src="assets/modular-05.jpeg?v=20261205" width="1280" height="960" loading="lazy" decoding="async" alt="Модульная кухня «Классика Белая» — визуализация" /></button>
+            <noscript><img src="assets/modular-05.jpeg?v=20261205" width="1280" height="960" loading="lazy" alt="Модульная кухня «Классика Белая» — визуализация" /></noscript>
+            <span class="tag">Модульная</span>
+          </div>
+          <div class="body">
+            <div class="catalog-swatches" aria-label="Белые фасады / Столешница под дерево"><i style="--swatch:#f2f0ec" title="Белые фасады" aria-hidden="true"></i><i style="--swatch:#c9a172" title="Столешница под дерево" aria-hidden="true"></i><span>Цветовое решение</span></div>
+            <h3>Кухня «Классика Белая»</h3>
+            <p class="catalog-description">Белые классические фасады с филёнкой, витрины со стеклом и столешница под дерево. Просторный комплект на всю стену.</p>
+            <div class="catalog-card-meta"><span>Размер (В×Ш×Г): 2140×2600×600 мм</span><span>Корпус ЛДСП</span></div>
+            <div class="catalog-card-cost catalog-card-price"><b>от 53 500 ₽</b><span>Точную цену уточняйте у&nbsp;менеджера</span></div>
+            <button class="catalog-open" type="button" data-project-open="classic-white" aria-label="Подробнее о проекте: Кухня «Классика Белая»" hidden><span>Смотреть проект</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+            <button class="btn catalog-request" type="button" data-project-request="classic-white" hidden>Узнать точную цену</button>
+            <a class="catalog-fallback" href="#request">Узнать точную цену</a>
+          </div>
+        </article>
+        <article class="card catalog-card" data-project="latte" data-kind="modular" data-layout="line" data-layout-name="Прямая" data-colors="beige light" data-order="5" data-price="60000" data-size="2140×2200×600" data-search="модульная готовая прямая латте бежевая светлая шейкер витрины мрамор">
+          <div class="ph">
+            <button class="catalog-photo" type="button" data-project-image-open="latte" aria-label="Посмотреть фото: Кухня «Латте»" hidden><img src="assets/modular-06.jpeg?v=20261205" width="1280" height="960" loading="lazy" decoding="async" alt="Модульная кухня «Латте» — визуализация" /></button>
+            <noscript><img src="assets/modular-06.jpeg?v=20261205" width="1280" height="960" loading="lazy" alt="Модульная кухня «Латте» — визуализация" /></noscript>
+            <span class="tag">Модульная</span>
+          </div>
+          <div class="body">
+            <div class="catalog-swatches" aria-label="Фасады латте / Фартук под мрамор"><i style="--swatch:#d9d2c6" title="Фасады латте" aria-hidden="true"></i><i style="--swatch:#ece7df" title="Фартук под мрамор" aria-hidden="true"></i><span>Цветовое решение</span></div>
+            <h3>Кухня «Латте»</h3>
+            <p class="catalog-description">Светлые фасады шейкер в оттенке латте, витрины с рифлёным стеклом и фартук под мрамор.</p>
+            <div class="catalog-card-meta"><span>Размер (В×Ш×Г): 2140×2200×600 мм</span><span>Корпус ЛДСП</span></div>
+            <div class="catalog-card-cost catalog-card-price"><b>от 60 000 ₽</b><span>Точную цену уточняйте у&nbsp;менеджера</span></div>
+            <button class="catalog-open" type="button" data-project-open="latte" aria-label="Подробнее о проекте: Кухня «Латте»" hidden><span>Смотреть проект</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+            <button class="btn catalog-request" type="button" data-project-request="latte" hidden>Узнать точную цену</button>
+            <a class="catalog-fallback" href="#request">Узнать точную цену</a>
+          </div>
+        </article>
+        <article class="card catalog-card" data-project="loft-grey" data-kind="modular" data-layout="line" data-layout-name="Прямая" data-colors="light wood" data-order="6" data-price="68500" data-size="2140×2200×600" data-search="модульная готовая прямая серая лофт дуб вотан витрины шейкер дерево">
+          <div class="ph">
+            <button class="catalog-photo" type="button" data-project-image-open="loft-grey" aria-label="Посмотреть фото: Кухня «Лофт Грей»" hidden><img src="assets/modular-07.jpeg?v=20261205" width="1280" height="960" loading="lazy" decoding="async" alt="Модульная кухня «Лофт Грей» — визуализация" /></button>
+            <noscript><img src="assets/modular-07.jpeg?v=20261205" width="1280" height="960" loading="lazy" alt="Модульная кухня «Лофт Грей» — визуализация" /></noscript>
+            <span class="tag">Модульная</span>
+          </div>
+          <div class="body">
+            <div class="catalog-swatches" aria-label="Светло-серые фасады / Каркас дуб вотан"><i style="--swatch:#d3d3d0" title="Светло-серые фасады" aria-hidden="true"></i><i style="--swatch:#b88a5a" title="Каркас дуб вотан" aria-hidden="true"></i><span>Цветовое решение</span></div>
+            <h3>Кухня «Лофт Грей»</h3>
+            <p class="catalog-description">Светло-серые фасады шейкер с каркасом под дуб, витрины с рифлёным стеклом и тёплая столешница.</p>
+            <div class="catalog-card-meta"><span>Размер (В×Ш×Г): 2140×2200×600 мм</span><span>Корпус ЛДСП</span></div>
+            <div class="catalog-card-cost catalog-card-price"><b>от 68 500 ₽</b><span>Точную цену уточняйте у&nbsp;менеджера</span></div>
+            <button class="catalog-open" type="button" data-project-open="loft-grey" aria-label="Подробнее о проекте: Кухня «Лофт Грей»" hidden><span>Смотреть проект</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+            <button class="btn catalog-request" type="button" data-project-request="loft-grey" hidden>Узнать точную цену</button>
+            <a class="catalog-fallback" href="#request">Узнать точную цену</a>
+          </div>
+        </article>
+        <article class="card catalog-card" data-project="white-shaker" data-kind="modular" data-layout="line" data-layout-name="Прямая" data-colors="light" data-order="7" data-price="43500" data-size="2140×1800×600" data-search="модульная готовая прямая белая шейкер компактная светлая дерево">
+          <div class="ph">
+            <button class="catalog-photo" type="button" data-project-image-open="white-shaker" aria-label="Посмотреть фото: Кухня «Белый Шейкер»" hidden><img src="assets/modular-08.jpeg?v=20261205" width="1280" height="960" loading="lazy" decoding="async" alt="Модульная кухня «Белый Шейкер» — визуализация" /></button>
+            <noscript><img src="assets/modular-08.jpeg?v=20261205" width="1280" height="960" loading="lazy" alt="Модульная кухня «Белый Шейкер» — визуализация" /></noscript>
+            <span class="tag">Модульная</span>
+          </div>
+          <div class="body">
+            <div class="catalog-swatches" aria-label="Белые фасады / Столешница под дерево"><i style="--swatch:#f3f1ed" title="Белые фасады" aria-hidden="true"></i><i style="--swatch:#c9a172" title="Столешница под дерево" aria-hidden="true"></i><span>Цветовое решение</span></div>
+            <h3>Кухня «Белый Шейкер»</h3>
+            <p class="catalog-description">Белые фасады шейкер, ящики для хранения и столешница под дерево. Аккуратный комплект для небольшой кухни.</p>
+            <div class="catalog-card-meta"><span>Размер (В×Ш×Г): 2140×1800×600 мм</span><span>Корпус ЛДСП</span></div>
+            <div class="catalog-card-cost catalog-card-price"><b>от 43 500 ₽</b><span>Точную цену уточняйте у&nbsp;менеджера</span></div>
+            <button class="catalog-open" type="button" data-project-open="white-shaker" aria-label="Подробнее о проекте: Кухня «Белый Шейкер»" hidden><span>Смотреть проект</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+            <button class="btn catalog-request" type="button" data-project-request="white-shaker" hidden>Узнать точную цену</button>
+            <a class="catalog-fallback" href="#request">Узнать точную цену</a>
+          </div>
+        </article>
+        <article class="card catalog-card" data-project="greige" data-kind="modular" data-layout="line" data-layout-name="Прямая" data-colors="beige light" data-order="8" data-price="58500" data-size="1782×2300×600" data-search="модульная готовая прямая грейж бежевая серая гладкая подсветка мрамор">
+          <div class="ph">
+            <button class="catalog-photo" type="button" data-project-image-open="greige" aria-label="Посмотреть фото: Кухня «Грейж»" hidden><img src="assets/modular-09.jpeg?v=20261205" width="1280" height="960" loading="lazy" decoding="async" alt="Модульная кухня «Грейж» — визуализация" /></button>
+            <noscript><img src="assets/modular-09.jpeg?v=20261205" width="1280" height="960" loading="lazy" alt="Модульная кухня «Грейж» — визуализация" /></noscript>
+            <span class="tag">Модульная</span>
+          </div>
+          <div class="body">
+            <div class="catalog-swatches" aria-label="Фасады грейж / Фартук под мрамор"><i style="--swatch:#cfc8bf" title="Фасады грейж" aria-hidden="true"></i><i style="--swatch:#eeeae4" title="Фартук под мрамор" aria-hidden="true"></i><span>Цветовое решение</span></div>
+            <h3>Кухня «Грейж»</h3>
+            <p class="catalog-description">Гладкие фасады в оттенке грейж без высоких шкафов, полка с подсветкой и фартук под мрамор.</p>
+            <div class="catalog-card-meta"><span>Размер (В×Ш×Г): 1782×2300×600 мм</span><span>Корпус ЛДСП</span></div>
+            <div class="catalog-card-cost catalog-card-price"><b>от 58 500 ₽</b><span>Точную цену уточняйте у&nbsp;менеджера</span></div>
+            <button class="catalog-open" type="button" data-project-open="greige" aria-label="Подробнее о проекте: Кухня «Грейж»" hidden><span>Смотреть проект</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+            <button class="btn catalog-request" type="button" data-project-request="greige" hidden>Узнать точную цену</button>
+            <a class="catalog-fallback" href="#request">Узнать точную цену</a>
+          </div>
+        </article>
+        <article class="card catalog-card" data-project="vitrine" data-kind="kitchen" data-layout="line" data-layout-name="Прямая" data-colors="light" data-order="9" data-search="светлая белая прямая витрины подсветка">
           <div class="ph">
             <button class="catalog-photo" type="button" data-project-image-open="vitrine" aria-label="Посмотреть фото: Светлая кухня с витринами" hidden><img src="assets/kitchen-dark.jpeg?v=20260930" width="1080" height="1080" loading="lazy" decoding="async" alt="Работа LeMARI — светлая кухня с витринами" /></button>
             <noscript><img src="assets/kitchen-dark.jpeg?v=20260930" width="1080" height="1080" loading="lazy" alt="Работа LeMARI — светлая кухня с витринами" /></noscript>
@@ -676,7 +835,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
             <a class="catalog-fallback" href="#contacts">Обсудить проект</a>
           </div>
         </article>
-        <article class="card catalog-card" data-project="ceiling" data-kind="kitchen" data-layout="corner" data-layout-name="Угловая" data-colors="light wood" data-order="1" data-search="светлая дерево угловая антресоли до потолка">
+        <article class="card catalog-card" data-project="ceiling" data-kind="kitchen" data-layout="corner" data-layout-name="Угловая" data-colors="light wood" data-order="10" data-search="светлая дерево угловая антресоли до потолка">
           <div class="ph">
             <button class="catalog-photo" type="button" data-project-image-open="ceiling" aria-label="Посмотреть фото: Светлая кухня до потолка" hidden><img src="assets/kitchen-light.jpeg?v=20260930" width="1080" height="1080" loading="lazy" decoding="async" alt="Работа LeMARI — светлая кухня до потолка" /></button>
             <noscript><img src="assets/kitchen-light.jpeg?v=20260930" width="1080" height="1080" loading="lazy" alt="Работа LeMARI — светлая кухня до потолка" /></noscript>
@@ -692,7 +851,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
             <a class="catalog-fallback" href="#contacts">Обсудить проект</a>
           </div>
         </article>
-        <article class="card catalog-card" data-project="beige" data-kind="kitchen" data-layout="corner" data-layout-name="Угловая" data-colors="beige wood" data-order="2" data-search="бежевая дерево тёплая угловая">
+        <article class="card catalog-card" data-project="beige" data-kind="kitchen" data-layout="corner" data-layout-name="Угловая" data-colors="beige wood" data-order="11" data-search="бежевая дерево тёплая угловая">
           <div class="ph">
             <button class="catalog-photo" type="button" data-project-image-open="beige" aria-label="Посмотреть фото: Бежевый и дерево" hidden><img src="assets/kitchen-loft.jpeg?v=20260930" width="1440" height="1800" loading="lazy" decoding="async" alt="Работа LeMARI — бежевый и дерево" /></button>
             <noscript><img src="assets/kitchen-loft.jpeg?v=20260930" width="1440" height="1800" loading="lazy" alt="Работа LeMARI — бежевый и дерево" /></noscript>
@@ -708,7 +867,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
             <a class="catalog-fallback" href="#contacts">Обсудить проект</a>
           </div>
         </article>
-        <article class="card catalog-card" data-project="relief" data-kind="kitchen" data-layout="corner" data-layout-name="Угловая" data-colors="light" data-order="3" data-search="светлая белая рельеф угловая подсветка">
+        <article class="card catalog-card" data-project="relief" data-kind="kitchen" data-layout="corner" data-layout-name="Угловая" data-colors="light" data-order="12" data-search="светлая белая рельеф угловая подсветка">
           <div class="ph">
             <button class="catalog-photo" type="button" data-project-image-open="relief" aria-label="Посмотреть фото: Кухня с рельефными фасадами" hidden><img src="assets/kitchen-scandi.jpeg?v=20260930" width="1440" height="1790" loading="lazy" decoding="async" alt="Работа LeMARI — кухня с рельефными фасадами" /></button>
             <noscript><img src="assets/kitchen-scandi.jpeg?v=20260930" width="1440" height="1790" loading="lazy" alt="Работа LeMARI — кухня с рельефными фасадами" /></noscript>
@@ -724,7 +883,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
             <a class="catalog-fallback" href="#contacts">Обсудить проект</a>
           </div>
         </article>
-        <article class="card catalog-card" data-project="wardrobe" data-kind="storage" data-layout="storage" data-layout-name="Распашной шкаф" data-colors="light wood" data-order="4" data-search="светлый белый шкаф распашной хранение дерево">
+        <article class="card catalog-card" data-project="wardrobe" data-kind="storage" data-layout="storage" data-layout-name="Распашной шкаф" data-colors="light wood" data-order="13" data-search="светлый белый шкаф распашной хранение дерево">
           <div class="ph">
             <button class="catalog-photo" type="button" data-project-image-open="wardrobe" aria-label="Посмотреть фото: Светлый распашной шкаф" hidden><img src="assets/wardrobe.jpeg?v=20260930" width="1440" height="1800" loading="lazy" decoding="async" alt="Работа LeMARI — светлый распашной шкаф" /></button>
             <noscript><img src="assets/wardrobe.jpeg?v=20260930" width="1440" height="1800" loading="lazy" alt="Работа LeMARI — светлый распашной шкаф" /></noscript>
@@ -742,10 +901,10 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
         </article>
         </div>
         <div class="catalog-empty" id="catalogEmpty" hidden><h3>Ничего не найдено</h3><p>Попробуйте другое название, планировку или цвет. Либо сбросьте фильтры, чтобы посмотреть все проекты.</p><button class="btn ghost" type="button" data-catalog-reset>Сбросить фильтры</button></div>
-        <div class="catalog-footer"><div><h3>Поможем подобрать модули</h3><p>Обсудим планировку, материалы и комплектацию под ваши задачи.</p></div><a class="btn" href="tel:+79814340888">Обсудить проект</a></div>
+        <div class="catalog-footer"><div><h3>Поможем подобрать модули</h3><p>Точную цену модульной кухни с учётом цвета, столешницы и доставки назовёт менеджер. Оставьте заявку — перезвоним.</p></div><a class="btn" href="#request" data-open-request>Оставить заявку</a></div>
       </div>
     </div>
-    <p class="catalog-disclaimer">На фото — работы LeMARI. Размеры, состав модулей и стоимость рассчитываются индивидуально для вашего проекта.</p>
+    <p class="catalog-disclaimer">Модульные кухни показаны на визуализациях, цена «от» — за базовую комплектацию; точную стоимость уточняйте у менеджера. Кухни на заказ и шкафы — фото работ LeMARI, их размеры и стоимость рассчитываются индивидуально.</p>
   </div>
 </section>
 
@@ -754,19 +913,19 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
   <div class="catalog-dialog-grid">
     <div class="catalog-dialog-photo"><img id="catalogDialogImage" alt="" /></div>
     <div class="catalog-dialog-content">
-      <p class="eyebrow">Проект LeMARI</p>
+      <p class="eyebrow" id="catalogDialogEyebrow">Проект LeMARI</p>
       <h2 id="catalogDialogTitle">Просмотр проекта</h2>
       <p class="catalog-dialog-description" id="catalogDialogDescription"></p>
       <dl class="catalog-dialog-specs">
         <div><dt>Планировка</dt><dd id="catalogDialogLayout"></dd></div>
-        <div><dt>Размеры</dt><dd>Под ваше помещение</dd></div>
+        <div><dt id="catalogDialogSizeLabel">Размеры</dt><dd id="catalogDialogSize">Под ваше помещение</dd></div>
         <div><dt>Корпус</dt><dd>ЛДСП 16 мм</dd></div>
-        <div><dt>Фасады и наполнение</dt><dd>Индивидуальный подбор</dd></div>
-        <div><dt>Стоимость</dt><dd>По расчёту проекта</dd></div>
+        <div><dt>Фасады и наполнение</dt><dd id="catalogDialogFill">Индивидуальный подбор</dd></div>
+        <div><dt>Стоимость</dt><dd id="catalogDialogPrice">По расчёту проекта</dd></div>
       </dl>
       <p class="catalog-dialog-composition" id="catalogDialogComposition"></p>
       <div class="catalog-dialog-actions"><a class="btn" id="catalogDialogPrimary" href="#configurator">Рассчитать похожую кухню</a><a class="btn ghost" href="tel:+79814340888">Позвонить: +7 981 434 08 88</a></div>
-      <p class="catalog-dialog-note">Фотография показывает один из выполненных проектов. Вашу комплектацию и точную смету согласуем отдельно.</p>
+      <p class="catalog-dialog-note" id="catalogDialogNote">Фотография показывает один из выполненных проектов. Вашу комплектацию и точную смету согласуем отдельно.</p>
     </div>
   </div>
 </dialog>
@@ -824,7 +983,9 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
     <p class="eyebrow rv">Заявка на замер</p>
     <h2 class="rv">Бесплатный замер<br />и расчёт за 1 день</h2>
     <p class="lead rv" style="margin-top:16px">Оставьте контакты — дизайнер свяжется, уточнит планировку и предложит 2–3 варианта решения с ценой.</p>
-    <form class="form-grid rv" id="form" novalidate>
+    <form class="form-grid rv" id="form" action="https://formsubmit.co/mebel35@inbox.ru" method="POST" novalidate>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input type="hidden" name="_subject" value="Заявка на замер с сайта LeMARI" />
       <div class="inp"><label for="n">Имя</label><input id="n" name="name" placeholder="Как к вам обращаться" required /></div>
       <div class="inp"><label for="p">Телефон</label><input id="p" name="phone" type="tel" placeholder="+7 (___) ___‑__‑__" required /></div>
       <div class="inp"><label for="t">Что нужно</label><select id="t" name="type"><option>Кухня на заказ</option><option>Модульный проект</option><option>Шкаф / гардеробная</option><option>Другая мебель</option></select></div>
@@ -832,7 +993,8 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
       <div class="inp full"><label for="c">Комментарий</label><textarea id="c" name="comment" placeholder="Размеры помещения, пожелания по цвету и материалам"></textarea></div>
       <div class="inp full"><button class="btn" type="submit" style="width:100%">Вызвать замерщика бесплатно</button>
         <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
-        <div class="ok" id="ok">Заявка отправлена. Мы позвоним в течение рабочего дня и подтвердим время замера.</div>
+        <div class="ok" id="ok" role="status">Заявка отправлена. Мы позвоним в течение рабочего дня и подтвердим время замера.</div>
+        <div class="err" id="formErr" role="alert"></div>
       </div>
     </form>
   </div>
@@ -964,7 +1126,10 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
       <h3 class="modal-title">Мы очень рады, что вы заинтересованы обустройством своей кухни вместе с нами!</h3>
       <p class="modal-subtitle">Оставьте свои контакты и мы свяжемся с Вами в ближайшее время. Обычно это занимает не более 2-х часов.</p>
       
-      <form id="contactModalForm" class="modal-form" novalidate>
+      <form id="contactModalForm" class="modal-form" action="https://formsubmit.co/mebel35@inbox.ru" method="POST" novalidate>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="hidden" name="_subject" value="Заявка с сайта LeMARI" />
+        <input type="hidden" name="project" id="mProject" value="" />
         <div class="m-field">
           <label for="mName">Имя</label>
           <input type="text" id="mName" name="name" placeholder="Как к вам обращаться" required />
@@ -998,6 +1163,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
         <div class="ok modal-ok" id="modalOk">
           Заявка отправлена! Мы свяжемся с вами в ближайшее время (обычно в течение 2-х часов).
         </div>
+        <div class="err" id="modalErr" role="alert"></div>
       </form>
     </div>
   </div>
@@ -1316,18 +1482,73 @@ function render(){
 }
 render();
 
+/* leads are delivered to the e-mail via FormSubmit */
+const LEAD_EMAIL = 'mebel35@inbox.ru';
+const LEAD_PHONE = '+7 981 434 08 88';
+function validLead(f){
+  const bad = !f.name.value.trim() ? f.name : f.phone.value.replace(/\D/g,'').length < 10 ? f.phone : null;
+  f.name.style.borderColor = ''; f.phone.style.borderColor = '';
+  if (bad){ bad.focus(); bad.style.borderColor = '#E97366'; }
+  return !bad;
+}
+async function sendLead(f, subject, fields){
+  if (f.elements._honey && f.elements._honey.value) return;
+  const body = {_subject: subject, _template: 'table', _captcha: 'false', ...fields, 'Страница': location.href};
+  const res = await fetch('https://formsubmit.co/ajax/' + LEAD_EMAIL, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+    body: JSON.stringify(body)
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'FormSubmit error');
+}
+function leadFailed(box, subject, fields){
+  const text = Object.entries(fields).filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n');
+  const mail = 'mailto:' + LEAD_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+  box.innerHTML = 'Не удалось отправить заявку. Позвоните <a href="tel:+79814340888">' + LEAD_PHONE + '</a> или <a href="' + mail + '">напишите на ' + LEAD_EMAIL + '</a>.';
+  box.classList.add('show');
+}
+async function submitLead(f, okBox, errBox, subject, fields){
+  const btn = f.querySelector('[type="submit"]');
+  const label = btn.textContent;
+  okBox.classList.remove('show'); errBox.classList.remove('show');
+  btn.disabled = true; btn.textContent = 'Отправляем…';
+  try {
+    await sendLead(f, subject, fields);
+    okBox.classList.add('show');
+    f.reset();
+    return true;
+  } catch (err) {
+    leadFailed(errBox, subject, fields);
+    return false;
+  } finally {
+    btn.disabled = false; btn.textContent = label;
+  }
+}
+
 /* form request */
 document.getElementById('form').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
-  if (!f.name.value.trim() || f.phone.value.replace(/\D/g,'').length < 10){
-    (!f.name.value.trim() ? f.name : f.phone).focus();
-    (!f.name.value.trim() ? f.name : f.phone).style.borderColor = '#E97366';
-    return;
-  }
-  f.name.style.borderColor = ''; f.phone.style.borderColor = '';
-  document.getElementById('ok').classList.add('show');
-  f.reset();
+  if (!validLead(f)) return;
+  submitLead(f, document.getElementById('ok'), document.getElementById('formErr'), 'Заявка на замер с сайта LeMARI', {
+    'Имя': f.name.value.trim(),
+    'Телефон': f.phone.value.trim(),
+    'Что нужно': f.type.value,
+    'Удобное время звонка': f.time.value,
+    'Комментарий': f.comment.value.trim()
+  });
+});
+
+/* calculator summary goes to the request comment */
+document.getElementById('fixCalc')?.addEventListener('click', () => {
+  const comment = document.getElementById('c');
+  const lens = ['A','B','C','Island'].map(k => document.getElementById('sliderBox' + k))
+    .filter(b => b && !b.classList.contains('hidden'))
+    .map(b => b.querySelector('.length-header span').firstChild.textContent.trim() + ' ' + b.querySelector('b').textContent.trim());
+  const pick = id => document.getElementById(id)?.textContent.trim();
+  comment.value = 'Расчёт из конструктора: ' + [pick('lblLayout'), lens.join(', '), pick('lblFront'), pick('lblHardware'), pick('lblTop'), 'верхние шкафы ' + pick('lblUp')].filter(Boolean).join('; ') + '. Предварительно: ' + pick('sum') + '.';
+  document.getElementById('t').value = 'Кухня на заказ';
 });
 
 /* mobile menu */
@@ -1366,17 +1587,36 @@ contactModal?.addEventListener('click', e => {
   if (e.target === contactModal) closeModal();
 });
 
-document.getElementById('contactModalForm')?.addEventListener('submit', e => {
+/* opened from a modular project: the project goes into the e-mail */
+window.openRequestModal = (project, comment) => {
+  const f = document.getElementById('contactModalForm');
+  f.project.value = project || '';
+  if (comment) f.comment.value = comment;
+  document.getElementById('modalOk').classList.remove('show');
+  document.getElementById('modalErr').classList.remove('show');
+  openModal();
+  setTimeout(() => f.name.focus({preventScroll: true}), 50);
+};
+document.querySelectorAll('[data-open-request]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  window.openRequestModal('', 'Хочу узнать точную цену модульной кухни.');
+}));
+
+document.getElementById('contactModalForm')?.addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target;
-  if (!f.name.value.trim() || f.phone.value.replace(/\D/g,'').length < 10){
-    (!f.name.value.trim() ? f.name : f.phone).focus();
-    (!f.name.value.trim() ? f.name : f.phone).style.borderColor = '#E97366';
-    return;
-  }
-  f.name.style.borderColor = ''; f.phone.style.borderColor = '';
-  document.getElementById('modalOk').classList.add('show');
-  f.reset();
+  if (!validLead(f)) return;
+  const project = f.project.value;
+  const sent = await submitLead(f, document.getElementById('modalOk'), document.getElementById('modalErr'),
+    project ? 'Заявка на модульную кухню: ' + project : 'Заявка с сайта LeMARI', {
+      'Имя': f.name.value.trim(),
+      'Телефон': '+7 ' + f.phone.value.trim(),
+      'Telegram': f.telegram.value.trim(),
+      'Проект': project,
+      'Комментарий': f.comment.value.trim()
+    });
+  if (!sent) return;
+  f.project.value = '';
   setTimeout(() => {
     document.getElementById('modalOk').classList.remove('show');
     closeModal();
@@ -1390,6 +1630,6 @@ document.addEventListener('keydown', e => {
   }
 });
 </script>
-<script src="assets/catalog.js?v=20261016" defer></script>
+<script src="assets/catalog.js?v=20261205" defer></script>
 </body>
 </html>
