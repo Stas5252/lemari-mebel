@@ -1005,7 +1005,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
     <p class="eyebrow rv">Заявка на замер</p>
     <h2 class="rv">Бесплатный замер<br />и расчёт за 1 день</h2>
     <p class="lead rv" style="margin-top:16px">Оставьте контакты — дизайнер свяжется, уточнит планировку и предложит 2–3 варианта решения с ценой.</p>
-    <form class="form-grid rv" id="form" action="https://formsubmit.co/mebel35@inbox.ru" method="POST" novalidate>
+    <form class="form-grid rv" id="form" action="https://formsubmit.co/mebel35@inbox.ru" method="POST">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <input type="hidden" name="_subject" value="Заявка на замер с сайта LeMARI" />
       <div class="inp"><label for="n">Имя</label><input id="n" name="name" placeholder="Как к вам обращаться" required /></div>
@@ -1148,7 +1148,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
       <h3 class="modal-title">Мы очень рады, что вы заинтересованы обустройством своей кухни вместе с нами!</h3>
       <p class="modal-subtitle">Оставьте свои контакты и мы свяжемся с Вами в ближайшее время. Обычно это занимает не более 2-х часов.</p>
       
-      <form id="contactModalForm" class="modal-form" action="https://formsubmit.co/mebel35@inbox.ru" method="POST" novalidate>
+      <form id="contactModalForm" class="modal-form" action="https://formsubmit.co/mebel35@inbox.ru" method="POST">
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <input type="hidden" name="_subject" value="Заявка с сайта LeMARI" />
         <input type="hidden" name="project" id="mProject" value="" />
@@ -1550,6 +1550,7 @@ async function submitLead(f, okBox, errBox, subject, fields){
 }
 
 /* form request */
+document.querySelectorAll('#form, #contactModalForm').forEach(f => { f.noValidate = true; });
 document.getElementById('form').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
