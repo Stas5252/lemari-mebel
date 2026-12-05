@@ -164,6 +164,7 @@ class CatalogTests(unittest.TestCase):
         self.page.locator('[data-project-request="latte"]').click()
         self.page.locator('#mName').fill('Анна')
         self.page.locator('#mPhone').fill('9001234567')
+        self.page.locator('#contactModalForm [name=consent]').check()
         self.page.locator('#contactModalForm [type="submit"]').click()
         expect(self.page.locator('#modalOk')).to_be_visible()
         url, data = sent[0]
@@ -175,6 +176,7 @@ class CatalogTests(unittest.TestCase):
         form = self.page.locator('#form')
         form.locator('#n').fill('Иван')
         form.locator('#p').fill('+7 900 765-43-21')
+        form.locator('[name=consent]').check()
         form.locator('[type="submit"]').click()
         expect(self.page.locator('#ok')).to_be_visible()
         self.assertEqual(sent[1][1]['Телефон'], '+7 900 765-43-21')
@@ -185,6 +187,7 @@ class CatalogTests(unittest.TestCase):
         form = self.page.locator('#form')
         form.locator('#n').fill('Иван')
         form.locator('#p').fill('9007654321')
+        form.locator('[name=consent]').check()
         form.locator('[type="submit"]').click()
         error = self.page.locator('#formErr')
         expect(error).to_be_visible()
