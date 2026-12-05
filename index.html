@@ -1567,6 +1567,12 @@ sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setSh
 const contactModal = document.getElementById('contactModal');
 const modalClose = document.getElementById('modalClose');
 const openModal = () => {
+  const f = document.getElementById('contactModalForm');
+  if (f && f.dataset.prefill) {
+    f.project.value = '';
+    if (f.comment.value === f.dataset.prefill) f.comment.value = '';
+    f.dataset.prefill = '';
+  }
   contactModal.classList.add('open');
   contactModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -1596,11 +1602,12 @@ const modalPhone = v => {
 /* opened from a modular project: the project goes into the e-mail */
 window.openRequestModal = (project, comment) => {
   const f = document.getElementById('contactModalForm');
-  f.project.value = project || '';
-  if (comment) f.comment.value = comment;
   document.getElementById('modalOk').classList.remove('show');
   document.getElementById('modalErr').classList.remove('show');
   openModal();
+  f.project.value = project || '';
+  if (comment) f.comment.value = comment;
+  f.dataset.prefill = comment || ' ';
   setTimeout(() => f.name.focus({preventScroll: true}), 50);
 };
 document.querySelectorAll('[data-open-request]').forEach(a => a.addEventListener('click', e => {
