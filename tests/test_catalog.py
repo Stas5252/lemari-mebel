@@ -125,6 +125,8 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(dimensions['width'], dimensions['scrollWidth'], dimensions)
 
     def test_modular_projects_show_size_price_and_sort_by_price(self):
+        for category, count in (('all', '15'), ('modular', '10'), ('kitchen', '4'), ('storage', '1')):
+            expect(self.page.locator(f'[data-category="{category}"] span')).to_have_text(count)
         expected = {
             'kashmir-mini': ('2140×800×600', '25 500'), 'scandi-grey': ('2140×2200×600', '95 000'),
             'cappuccino': ('2140×2200×600', '85 000'), 'graphite': ('2140×1600×600', '65 500'),

@@ -100,6 +100,10 @@
     document.body.style.overflow = 'hidden';
   }
 
+  tabs.forEach(tab => {
+    const count = tab.querySelector('span');
+    if (count) count.textContent = cards.filter(card => tab.dataset.category === 'all' || card.dataset.kind === tab.dataset.category).length;
+  });
   catalog.querySelector('.catalog-controls').hidden = false;
   catalog.querySelector('.catalog-tabs').hidden = false;
   document.getElementById('catalogFilters').hidden = false;
