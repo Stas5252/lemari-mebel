@@ -257,6 +257,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .consent input{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:var(--accent)}
 .consent a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
 .consent.bad span{color:#E97366}
+.consent-note{font-size:11.5px;line-height:1.45;color:var(--muted);margin:6px 0 0 28px;text-align:left}
+.consent-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .inp label.consent{display:flex;font-size:12.5px;letter-spacing:0;text-transform:none;margin:14px 0 0}
 .inp .consent input{width:18px;height:18px;min-height:0;padding:0;border-radius:4px;background:none;appearance:auto;-webkit-appearance:checkbox}
 .form-note{font-size:12.5px;color:var(--muted);margin-top:14px}
@@ -1032,7 +1034,8 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
       <div class="inp"><label for="d">Удобное время звонка</label><select id="d" name="time"><option>В любое время</option><option>9:00–13:00</option><option>13:00–18:00</option><option>После 18:00</option></select></div>
       <div class="inp full"><label for="c">Комментарий</label><textarea id="c" name="comment" placeholder="Размеры помещения, пожелания по цвету и материалам"></textarea></div>
       <div class="inp full"><button class="btn" type="submit" style="width:100%">Вызвать замерщика бесплатно</button>
-        <label class="consent"><input type="checkbox" name="consent" required /> <span>Я даю <a href="privacy.html#consent" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="privacy.html" target="_blank">политику конфиденциальности</a></span></label>
+        <label class="consent"><input type="checkbox" name="consent" required /> <span>Я даю <a href="consent.html" target="_blank">согласие на обработку персональных данных</a></span></label>
+        <p class="consent-note">Обработка данных — по <a href="privacy.html" target="_blank">политике конфиденциальности</a>. Информация и цены на сайте не являются публичной офертой (ст. 437 ГК РФ).</p>
         <div class="ok" id="ok" role="status">Заявка отправлена. Мы позвоним в течение рабочего дня и подтвердим время замера.</div>
         <div class="err" id="formErr" role="alert"></div>
       </div>
@@ -1132,7 +1135,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
         <li>Замер по Вологде — бесплатно</li>
       </ul></div>
     </div>
-    <div class="fbot"><span>© 2026 LeMARI · ООО «ЛЕМАРИ35», ИНН 3525445140, ОГРН 1193525021194 · <a href="privacy.html">Политика конфиденциальности</a></span><span>Вологда · Москва · Санкт-Петербург</span></div>
+    <div class="fbot"><span>© 2026 LeMARI · ООО «ЛЕМАРИ35», ИНН 3525445140, ОГРН 1193525021194 · <a href="privacy.html">Политика конфиденциальности</a> · <a href="consent.html">Согласие на обработку ПД</a></span><span>Информация на сайте не является публичной офертой (ст. 437 ГК РФ)</span><span>Вологда · Москва · Санкт-Петербург</span></div>
   </div>
 </footer>
 
@@ -1193,7 +1196,8 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
         
         <button type="submit" class="btn modal-submit">СВЯЖИТЕСЬ СО МНОЙ</button>
         
-        <label class="consent modal-consent"><input type="checkbox" name="consent" required /> <span>Я даю <a href="privacy.html#consent" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="privacy.html" target="_blank">политику конфиденциальности</a></span></label>
+        <label class="consent modal-consent"><input type="checkbox" name="consent" required /> <span>Я даю <a href="consent.html" target="_blank">согласие на обработку персональных данных</a></span></label>
+        <p class="consent-note">Обработка данных — по <a href="privacy.html" target="_blank">политике конфиденциальности</a>. Информация и цены на сайте не являются публичной офертой (ст. 437 ГК РФ).</p>
         
         <div class="ok modal-ok" id="modalOk">
           Заявка отправлена! Мы свяжемся с вами в ближайшее время (обычно в течение 2-х часов).
