@@ -35,7 +35,7 @@ function finish($ok, $message, $isJson, $code = 0) {
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') finish(false, 'Метод не поддерживается.', $isJson);
 
 if ($isJson) {
-    $in = json_decode(file_get_contents('php://input', false, null, 0, 20000), true);
+    $in = json_decode(file_get_contents('php://input', false, null, 0, 100000), true);
     if (!is_array($in)) finish(false, 'Некорректная заявка.', true);
     $honey = isset($in['_honey']) ? (string)$in['_honey'] : '';
     $subject = isset($in['_subject']) ? (string)$in['_subject'] : '';
@@ -52,7 +52,7 @@ if ($isJson) {
 
 if ($honey !== '') finish(true, 'Заявка отправлена.', $isJson);
 
-foreach ($data as $k => $v) $data[$k] = mb_substr(trim(str_replace("\0", '', $v)), 0, 2000);
+foreach ($data as $k => $v) $data[$k] = mb_substr(trim(str_replace("\0", '', $v)), 0, 10000);
 if (empty($data['Имя']) || empty($data['Телефон']) || strlen(preg_replace('/\D/', '', $data['Телефон'])) < 10) {
     finish(false, 'Укажите имя и телефон.', $isJson);
 }
@@ -60,11 +60,13 @@ if (!isset($data['Согласие на обработку ПД']) || $data['С�
 
 $ip = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '';
 $limitFile = sys_get_temp_dir() . '/lemari_' . md5($ip);
+$lock = @fopen($limitFile, 'c+');
+if ($lock) flock($lock, LOCK_EX);
 $hits = array();
-foreach ((@file($limitFile, FILE_IGNORE_NEW_LINES) ?: array()) as $t) if ((int)$t > time() - 600) $hits[] = (int)$t;
+foreach (explode("\n", $lock ? stream_get_contents($lock) : '') as $t) if ((int)$t > time() - 600) $hits[] = (int)$t;
 if (count($hits) >= 5) finish(false, 'Слишком много заявок. Позвоните нам: +7 981 434 08 88.', $isJson, 429);
 $hits[] = time();
-@file_put_contents($limitFile, implode("\n", $hits));
+if ($lock) { ftruncate($lock, 0); rewind($lock); fwrite($lock, implode("\n", $hits)); fflush($lock); flock($lock, LOCK_UN); fclose($lock); }
 
 $subject = trim(preg_replace('/[\r\n]+/', ' ', mb_substr($subject, 0, 150))) ?: 'Заявка с сайта LeMARI';
 $data['Время'] = date('d.m.Y H:i');
