@@ -162,7 +162,7 @@ class CatalogTests(unittest.TestCase):
         def handle(route):
             sent.append((route.request.url, route.request.post_data_json))
             route.fulfill(status=200, content_type='application/json', body='{"success":"true"}')
-        self.page.route('https://formsubmit.co/**', handle)
+        self.page.route('**/send.php', handle)
         self.page.locator('[data-project-request="latte"]').click()
         self.page.locator('#mName').fill('Анна')
         self.page.locator('#mPhone').fill('9001234567')
@@ -170,7 +170,8 @@ class CatalogTests(unittest.TestCase):
         self.page.locator('#contactModalForm [type="submit"]').click()
         expect(self.page.locator('#modalOk')).to_be_visible()
         url, data = sent[0]
-        self.assertEqual(url, 'https://formsubmit.co/ajax/mebel35@inbox.ru')
+        self.assertTrue(url.endswith('/send.php'))
+        self.assertEqual(data['Согласие на обработку ПД'], 'да')
         self.assertEqual(data['Имя'], 'Анна')
         self.assertEqual(data['Проект'], 'Кухня «Латте», 2140×2200×600 мм, от 60\u00a0000 ₽')
         self.assertIn('Латте', data['_subject'])
@@ -185,7 +186,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(sent), 2)
 
     def test_failed_request_offers_phone_and_email(self):
-        self.page.route('https://formsubmit.co/**', lambda route: route.fulfill(status=500, body='{}'))
+        self.page.route('**/send.php', lambda route: route.fulfill(status=500, body='{}'))
         form = self.page.locator('#form')
         form.locator('#n').fill('Иван')
         form.locator('#p').fill('9007654321')

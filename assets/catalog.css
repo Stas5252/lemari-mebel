@@ -8,7 +8,7 @@
 .catalog-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .catalog-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 22px}
 .catalog-tab{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;min-height:46px}
-.catalog-tab span{font-size:11px;opacity:.7}
+.catalog-tab span{font-size:11px;opacity:.85}
 .catalog-tab[aria-pressed="true"]{background:var(--text);color:var(--ink);border-color:var(--text);font-weight:600}
 .catalog-controls{display:flex;align-items:flex-end;gap:12px;margin-bottom:26px}
 .catalog-search{position:relative;flex:1;min-width:0}
