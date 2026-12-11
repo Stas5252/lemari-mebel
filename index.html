@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="Кухни, шкафы и модульные кухни на заказ от фабрики LeMARI в Вологде: бесплатный замер, проект, сборка и гарантия 18 месяцев. Модульные кухни от 25 500 ₽." />
-<link rel="canonical" href="https://stas5252.github.io/lemari-mebel/" />
+<link rel="canonical" href="https://xn--80ajkjgz.xn--p1ai/" />
 <meta name="theme-color" content="#0B0B0C" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="website" />
@@ -12,11 +12,11 @@
 <meta property="og:site_name" content="LeMARI" />
 <meta property="og:title" content="LeMARI — кухни, шкафы и мебель на заказ" />
 <meta property="og:description" content="Кухни, шкафы и модульные кухни на заказ от фабрики LeMARI в Вологде: бесплатный замер, проект, сборка и гарантия 18 месяцев. Модульные кухни от 25 500 ₽." />
-<meta property="og:url" content="https://stas5252.github.io/lemari-mebel/" />
-<meta property="og:image" content="https://stas5252.github.io/lemari-mebel/assets/modular-02.jpeg" />
+<meta property="og:url" content="https://xn--80ajkjgz.xn--p1ai/" />
+<meta property="og:image" content="https://xn--80ajkjgz.xn--p1ai/assets/modular-02.jpeg" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FurnitureStore","name":"LeMARI","legalName":"ООО «ЛЕМАРИ35»","taxID":"3525445140","url":"https://stas5252.github.io/lemari-mebel/","image":"https://stas5252.github.io/lemari-mebel/assets/kitchen-dark.jpeg","telephone":"+7 981 434-08-88","email":"mebel35@inbox.ru","address":{"@type":"PostalAddress","streetAddress":"Родионцево, 77, 2 этаж","addressLocality":"Вологда","addressCountry":"RU"},"openingHours":"Mo-Su 09:00-19:00","priceRange":"от 25 500 ₽","sameAs":["https://vk.ru/vologodskiekuhni"]}
+{"@context":"https://schema.org","@type":"FurnitureStore","name":"LeMARI","legalName":"ООО «ЛЕМАРИ35»","taxID":"3525445140","url":"https://xn--80ajkjgz.xn--p1ai/","image":"https://xn--80ajkjgz.xn--p1ai/assets/kitchen-dark.jpeg","telephone":"+7 981 434-08-88","email":"mebel35@inbox.ru","address":{"@type":"PostalAddress","streetAddress":"Родионцево, 77, 2 этаж","addressLocality":"Вологда","addressCountry":"RU"},"openingHours":"Mo-Su 09:00-19:00","priceRange":"от 25 500 ₽","sameAs":["https://vk.ru/vologodskiekuhni"]}
 </script>
 <title>LeMARI — кухни, шкафы и мебель на заказ | Вологда · Москва · Санкт-Петербург</title>
 <style>
@@ -1025,7 +1025,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
     <p class="eyebrow rv">Заявка на замер</p>
     <h2 class="rv">Бесплатный замер<br />и расчёт за 1 день</h2>
     <p class="lead rv" style="margin-top:16px">Оставьте контакты — дизайнер свяжется, уточнит планировку и предложит 2–3 варианта решения с ценой.</p>
-    <form class="form-grid rv" id="form" action="https://formsubmit.co/mebel35@inbox.ru" method="POST">
+    <form class="form-grid rv" id="form" action="https://xn--80ajkjgz.xn--p1ai/send.php" method="POST">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <input type="hidden" name="_subject" value="Заявка на замер с сайта LeMARI" />
       <div class="inp"><label for="n">Имя</label><input id="n" name="name" placeholder="Как к вам обращаться" required /></div>
@@ -1164,7 +1164,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-soft);padding:64px 
       <h3 class="modal-title">Мы очень рады, что вы заинтересованы обустройством своей кухни вместе с нами!</h3>
       <p class="modal-subtitle">Оставьте свои контакты и мы свяжемся с Вами в ближайшее время. Обычно это занимает не более 2-х часов.</p>
       
-      <form id="contactModalForm" class="modal-form" action="https://formsubmit.co/mebel35@inbox.ru" method="POST">
+      <form id="contactModalForm" class="modal-form" action="https://xn--80ajkjgz.xn--p1ai/send.php" method="POST">
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <input type="hidden" name="_subject" value="Заявка с сайта LeMARI" />
         <input type="hidden" name="project" id="mProject" value="" />
@@ -1521,7 +1521,8 @@ function render(){
 }
 render();
 
-/* leads are delivered to the e-mail via FormSubmit */
+/* leads are delivered to the e-mail by send.php on the hosting */
+const LEAD_ENDPOINT = location.hostname.endsWith('github.io') ? 'https://xn--80ajkjgz.xn--p1ai/send.php' : 'send.php';
 const LEAD_EMAIL = 'mebel35@inbox.ru';
 const LEAD_PHONE = '+7 981 434 08 88';
 function validLead(f){
@@ -1533,14 +1534,14 @@ function validLead(f){
 }
 async function sendLead(f, subject, fields){
   if (f.elements._honey && f.elements._honey.value) return;
-  const body = {_subject: subject, _template: 'table', _captcha: 'false', ...fields, 'Страница': location.href};
-  const res = await fetch('https://formsubmit.co/ajax/' + LEAD_EMAIL, {
+  const body = {_subject: subject, ...fields, 'Согласие на обработку ПД': 'да', 'Страница': location.href};
+  const res = await fetch(LEAD_ENDPOINT, {
     method: 'POST',
     headers: {'Content-Type': 'application/json', Accept: 'application/json'},
     body: JSON.stringify(body)
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'FormSubmit error');
+  if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'send error');
 }
 function leadFailed(box, subject, fields){
   const text = Object.entries(fields).filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n');

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://stas5252.github.io/lemari-mebel/sitemap.xml
+Sitemap: https://xn--80ajkjgz.xn--p1ai/sitemap.xml
