@@ -1,6 +1,6 @@
 <?php
-// Отправка заявок с сайта LeMARI на почту через mail() хостинга (серверы в РФ).
-const LEAD_TO = 'mebel35@inbox.ru';
+// Отправка заявок с сайта LeMARI на почту через mail() хостинга.
+const LEAD_TO = 'mebel35@inbox.ru, stasbutov09@gmail.com';
 const LEAD_FROM = 'noreply@xn--80ajkjgz.xn--p1ai';
 const ALLOWED_ORIGINS = array('https://xn--80ajkjgz.xn--p1ai', 'https://www.xn--80ajkjgz.xn--p1ai', 'https://stas5252.github.io');
 const FIELDS = array('Проект', 'Имя', 'Телефон', 'Telegram', 'Что нужно', 'Удобное время звонка', 'Комментарий', 'Согласие на обработку ПД', 'Страница');
